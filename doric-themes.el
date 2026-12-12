@@ -692,6 +692,7 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     proced-executable
     proced-interruptible-sleep-status-code
     proced-mem
+    rcirc-nick-in-message-full-line
     shadow
     so-long-mode-line-inactive
     tab-bar-tab-group-inactive
@@ -1267,7 +1268,6 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     query-replace-preview-match
     rcirc-my-nick
     rcirc-nick-in-message
-    rcirc-nick-in-message-full-line
     rcirc-track-nick
     show-paren-mismatch
     speedbar-selected-face
