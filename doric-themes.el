@@ -692,7 +692,6 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     proced-executable
     proced-interruptible-sleep-status-code
     proced-mem
-    rcirc-nick-in-message-full-line
     shadow
     so-long-mode-line-inactive
     tab-bar-tab-group-inactive
@@ -1081,6 +1080,7 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     outline-7
     outline-8
     package-help-section-name
+    rcirc-nick-in-message-full-line
     transient-heading))
 
 (defconst doric-themes-bold-italic-faces
