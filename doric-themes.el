@@ -589,6 +589,7 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     erc-direct-msg-face
     erc-fill-wrap-merge-indicator-face
     erc-fool-face
+    erc-notice-face
     eshell-ls-unreadable
     file-name-shadow
     font-latex-sedate-face
@@ -1675,8 +1676,6 @@ default to a generic text that mentions the BACKGROUND-MODE."
             '(elisp-widget-type (( )))
 
             '(embark-keybinding ((t :inherit (fixed-pitch bold-italic))))
-
-            `(erc-notice-face ((t :inherit italic :foreground ,fg-accent-primary)))
 
             `(flymake-eol-information-face ((t :inherit italic :height 0.9)))
             `(flymake-error-echo-at-eol ((t :inherit italic :foreground ,fg-red :height 0.9)))
