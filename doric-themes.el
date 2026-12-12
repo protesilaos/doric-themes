@@ -692,6 +692,7 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     proced-executable
     proced-interruptible-sleep-status-code
     proced-mem
+    rcirc-server
     shadow
     so-long-mode-line-inactive
     tab-bar-tab-group-inactive
@@ -1856,7 +1857,6 @@ default to a generic text that mentions the BACKGROUND-MODE."
             `(pulsar-yellow ((t :background ,bg-yellow)))
 
             '(rcirc-monospace-text ((t :inherit fixed-pitch)))
-            '(rcirc-server ((t :inherit font-lock-comment-face)))
 
             `(reb-match-0 ((t :background ,bg-accent-primary :foreground ,fg-main)))
             `(reb-match-1 ((t :background ,bg-shadow-subtle :foreground ,fg-shadow-subtle)))
