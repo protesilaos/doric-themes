@@ -1255,6 +1255,7 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     completions-first-difference
     consult-preview-match
     custom-visibility
+    erc-keep-place-indicator-line
     erc-underline-face
     font-latex-underline-face
     gnus-emphasis-highlight-words
