@@ -746,6 +746,7 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     proced-sess
     speedbar-directory-face
     tab-line-close-highlight
+    vc-dir-directory
     which-key-command-description-face
     widget-button
     widget-button-pressed
@@ -867,7 +868,6 @@ Run `doric-themes-after-load-theme-hook' after loading a theme."
     shortdoc-section
     speedbar-file-face
     tabulated-list-fake-header
-    vc-dir-directory
     vc-dir-file
     vc-dir-header-value
     vc-dir-mark-indicator
