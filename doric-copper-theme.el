@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-copper-palette
-    '((cursor "#74e0ab")
-      (bg-main "#44312e")
-      (fg-main "#e7d0bf")
-      (border "#85787f")
+(defconst doric-copper-palette-partial
+  '((cursor "#74e0ab")
+    (bg-main "#44312e")
+    (fg-main "#e7d0bf")
+    (border "#85787f")
 
-      (bg-shadow-subtle "#584040")
-      (fg-shadow-subtle "#9aa3af")
+    (bg-dim "#584040")
+    (fg-dim "#9aa3af")
 
-      (bg-neutral "#654f52")
-      (fg-neutral "#d0cfc8")
+    (bg-inactive "#654f52")
+    (fg-inactive "#d0cfc8")
 
-      (bg-shadow-intense "#7e462c")
-      (fg-shadow-intense "#e2a077")
+    (bg-alt "#7e462c")
+    (fg-alt "#e2a077")
 
-      (bg-accent-primary "#634047")
-      (fg-accent-primary "#d29cb7")
+    (bg-accent-primary "#634047")
+    (fg-accent-primary "#d29cb7")
 
-      (bg-accent-secondary "#887070")
-      (fg-accent-secondary "#cad3df")
+    (bg-accent-secondary "#887070")
+    (fg-accent-secondary "#cad3df")
 
-      (fg-red "#eca28f")
-      (fg-green "#b9d0aa")
-      (fg-yellow "#c0b060")
-      (fg-blue "#9fbfe7")
-      (fg-magenta "#e9acbf")
-      (fg-cyan "#a0c0d0")
+    (red "#eca28f")
+    (green "#b9d0aa")
+    (yellow "#c0b060")
+    (blue "#9fbfe7")
+    (magenta "#e9acbf")
+    (cyan "#a0c0d0")
 
-      (bg-red "#6e3417")
-      (bg-green "#445029")
-      (bg-yellow "#624e2f")
-      (bg-blue "#304061")
-      (bg-magenta "#583661")
-      (bg-cyan "#35526f"))
+    (bg-red-subtle "#6e3417")
+    (bg-green-subtle "#445029")
+    (bg-yellow-subtle "#624e2f")
+    (bg-blue-subtle "#304061")
+    (bg-magenta-subtle "#583661")
+    (bg-cyan-subtle "#35526f")
+
+    (bg-red-intense "#8d431d")
+    (bg-green-intense "#5a6a36")
+    (bg-yellow-intense "#7b623b")
+    (bg-blue-intense "#3c5079")
+    (bg-magenta-intense "#6d4378")
+    (bg-cyan-intense "#406386"))
+  "Partial palette of `doric-copper' theme.")
+
+(defconst doric-copper-palette
+  (modus-themes-generate-palette
+   doric-copper-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
   "Palette of `doric-copper' theme.")
 
-  (doric-themes-define-theme doric-copper dark "Minimalist theme with dark background and orange hues"))
+(defcustom doric-copper-palette-user nil
+  "User-defined palette entries for `doric-copper'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-copper-palette-overrides nil
+  "Palette overrides for `doric-copper'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-copper
+ 'doric-themes
+ "Minimalist theme with dark background and orange hues"
+ 'dark
+ 'doric-copper-palette
+ 'doric-copper-palette-user
+ 'doric-copper-palette-overrides)
 
 (provide 'doric-copper-theme)
 ;;; doric-copper-theme.el ends here

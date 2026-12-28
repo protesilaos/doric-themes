@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-earth-palette
-    '((cursor "#770000")
-      (bg-main "#f0eddf")
-      (fg-main "#30232e")
-      (border "#a29986")
+(defconst doric-earth-palette-partial
+  '((cursor "#770000")
+    (bg-main "#f0eddf")
+    (fg-main "#30232e")
+    (border "#a29986")
 
-      (bg-shadow-subtle "#dfdfce")
-      (fg-shadow-subtle "#635650")
+    (bg-dim "#dfdfce")
+    (fg-dim "#635650")
 
-      (bg-neutral "#d1ceb6")
-      (fg-neutral "#504033")
+    (bg-inactive "#d1ceb6")
+    (fg-inactive "#504033")
 
-      (bg-shadow-intense "#c09fa0")
-      (fg-shadow-intense "#58383f")
+    (bg-alt "#c09fa0")
+    (fg-alt "#58383f")
 
-      (bg-accent-primary "#e7d5b9")
-      (fg-accent-primary "#74321f")
+    (bg-accent-primary "#e7d5b9")
+    (fg-accent-primary "#74321f")
 
-      (bg-accent-secondary "#9fafbe")
-      (fg-accent-secondary "#232650")
+    (bg-accent-secondary "#9fafbe")
+    (fg-accent-secondary "#232650")
 
-      (fg-red "#a03000")
-      (fg-green "#206700")
-      (fg-yellow "#705200")
-      (fg-blue "#103060")
-      (fg-magenta "#690f44")
-      (fg-cyan "#105f66")
+    (red "#a03000")
+    (green "#206700")
+    (yellow "#705200")
+    (blue "#103060")
+    (magenta "#690f44")
+    (cyan "#105f66")
 
-      (bg-red "#edc8b5")
-      (bg-green "#c0e0b0")
-      (bg-yellow "#e2d8a0")
-      (bg-blue "#bac9e5")
-      (bg-magenta "#e2bfdf")
-      (bg-cyan "#c9e6e0"))
-    "Palette of `doric-earth' theme.")
+    (bg-red-subtle "#edc8b5")
+    (bg-green-subtle "#c0e0b0")
+    (bg-yellow-subtle "#e2d8a0")
+    (bg-blue-subtle "#bac9e5")
+    (bg-magenta-subtle "#e2bfdf")
+    (bg-cyan-subtle "#c9e6e0")
 
-  (doric-themes-define-theme doric-earth light "Minimalist theme with light background and brown hues"))
+    (bg-red-intense "#e5af93")
+    (bg-green-intense "#a9d593")
+    (bg-yellow-intense "#d9cc82")
+    (bg-blue-intense "#9cb2da")
+    (bg-magenta-intense "#d5a2d1")
+    (bg-cyan-intense "#acd9cf"))
+  "Partial palette of `doric-earth' theme.")
+
+(defconst doric-earth-palette
+  (modus-themes-generate-palette
+   doric-earth-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
+  "Palette of `doric-earth' theme.")
+
+(defcustom doric-earth-palette-user nil
+  "User-defined palette entries for `doric-earth'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-earth-palette-overrides nil
+  "Palette overrides for `doric-earth'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-earth
+ 'doric-themes
+ "Minimalist theme with light background and brown hues"
+ 'light
+ 'doric-earth-palette
+ 'doric-earth-palette-user
+ 'doric-earth-palette-overrides)
 
 (provide 'doric-earth-theme)
 ;;; doric-earth-theme.el ends here

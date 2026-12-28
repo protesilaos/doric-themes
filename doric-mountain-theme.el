@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-mountain-palette
-    '((cursor "#b7b0eb")
-      (bg-main "#383025")
-      (fg-main "#e5daa0")
-      (border "#7e7479")
+(defconst doric-mountain-palette-partial
+  '((cursor "#b7b0eb")
+    (bg-main "#383025")
+    (fg-main "#e5daa0")
+    (border "#7e7479")
 
-      (bg-shadow-subtle "#514b44")
-      (fg-shadow-subtle "#c8b9ad")
+    (bg-dim "#514b44")
+    (fg-dim "#c8b9ad")
 
-      (bg-neutral "#61574e")
-      (fg-neutral "#d2d0ba")
+    (bg-inactive "#61574e")
+    (fg-inactive "#d2d0ba")
 
-      (bg-shadow-intense "#6c5a49")
-      (fg-shadow-intense "#f0d080")
+    (bg-alt "#6c5a49")
+    (fg-alt "#f0d080")
 
-      (bg-accent-primary "#4c553a")
-      (fg-accent-primary "#add48f")
+    (bg-accent-primary "#4c553a")
+    (fg-accent-primary "#add48f")
 
-      (bg-accent-secondary "#456b84")
-      (fg-accent-secondary "#c8e9ff")
+    (bg-accent-secondary "#456b84")
+    (fg-accent-secondary "#c8e9ff")
 
-      (fg-red "#e0a47f")
-      (fg-green "#90c08f")
-      (fg-yellow "#d9a55f")
-      (fg-blue "#a0b0eb")
-      (fg-magenta "#d2a2c0")
-      (fg-cyan "#9bc3c3")
+    (red "#e0a47f")
+    (green "#90c08f")
+    (yellow "#d9a55f")
+    (blue "#a0b0eb")
+    (magenta "#d2a2c0")
+    (cyan "#9bc3c3")
 
-      (bg-red "#79473f")
-      (bg-green "#4b6441")
-      (bg-yellow "#685730")
-      (bg-blue "#3e497f")
-      (bg-magenta "#673f55")
-      (bg-cyan "#3f5b62"))
-    "Palette of `doric-mountain' theme.")
+    (bg-red-subtle "#79473f")
+    (bg-green-subtle "#4b6441")
+    (bg-yellow-subtle "#685730")
+    (bg-blue-subtle "#3e497f")
+    (bg-magenta-subtle "#673f55")
+    (bg-cyan-subtle "#3f5b62")
 
-  (doric-themes-define-theme doric-mountain dark "Minimalist theme with dark background and earthly tones"))
+    (bg-red-intense "#8e534a")
+    (bg-green-intense "#5b794e")
+    (bg-yellow-intense "#806b3b")
+    (bg-blue-intense "#485595")
+    (bg-magenta-intense "#7c4c67")
+    (bg-cyan-intense "#4c6f77"))
+  "Partial palette of `doric-mountain' theme.")
+
+(defconst doric-mountain-palette
+  (modus-themes-generate-palette
+   doric-mountain-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
+  "Palette of `doric-mountain' theme.")
+
+(defcustom doric-mountain-palette-user nil
+  "User-defined palette entries for `doric-mountain'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-mountain-palette-overrides nil
+  "Palette overrides for `doric-mountain'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-mountain
+ 'doric-themes
+ "Minimalist theme with dark background and earthly tones"
+ 'dark
+ 'doric-mountain-palette
+ 'doric-mountain-palette-user
+ 'doric-mountain-palette-overrides)
 
 (provide 'doric-mountain-theme)
 ;;; doric-mountain-theme.el ends here

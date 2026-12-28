@@ -1,4 +1,4 @@
-;;; doric-coral-theme.el --- Minimalist theme with light background and red+cyan hues -*- lexical-binding:t -*-
+;;; doric-coral-theme.el --- Minimalist theme with light background and red+cyan hues -*- lexical-binding:t -*
 
 ;; Copyright (C) 2025-2026  Free Software Foundation, Inc.
 
@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-coral-palette
-    '((cursor "#205798")
-      (bg-main "#fcf0e5")
-      (fg-main "#40282e")
-      (border "#c3a8bf")
+(defconst doric-coral-palette-partial
+  '((cursor "#205798")
+    (bg-main "#fcf0e5")
+    (fg-main "#40282e")
+    (border "#c3a8bf")
 
-      (bg-shadow-subtle "#efe4db")
-      (fg-shadow-subtle "#8f5854")
+    (bg-dim "#efe4db")
+    (fg-dim "#8f5854")
 
-      (bg-neutral "#e6d5d0")
-      (fg-neutral "#514250")
+    (bg-inactive "#e6d5d0")
+    (fg-inactive "#514250")
 
-      (bg-shadow-intense "#fcb894")
-      (fg-shadow-intense "#a02016")
+    (bg-alt "#fcb894")
+    (fg-alt "#a02016")
 
-      (bg-accent-primary "#c8f0e3")
-      (fg-accent-primary "#087078")
+    (bg-accent-primary "#c8f0e3")
+    (fg-accent-primary "#087078")
 
-      (bg-accent-secondary "#bfb4ab")
-      (fg-accent-secondary "#5f2824")
+    (bg-accent-secondary "#bfb4ab")
+    (fg-accent-secondary "#5f2824")
 
-      (fg-red "#a02610")
-      (fg-green "#006940")
-      (fg-yellow "#753800")
-      (fg-blue "#183182")
-      (fg-magenta "#820145")
-      (fg-cyan "#025763")
+    (red "#a02610")
+    (green "#006940")
+    (yellow "#753800")
+    (blue "#183182")
+    (magenta "#820145")
+    (cyan "#025763")
 
-      (bg-red "#f0bca7")
-      (bg-green "#b2e6d8")
-      (bg-yellow "#e6e084")
-      (bg-blue "#baceef")
-      (bg-magenta "#e2c1e0")
-      (bg-cyan "#c0e6f9"))
+    (bg-red-subtle "#f0bca7")
+    (bg-green-subtle "#b2e6d8")
+    (bg-yellow-subtle "#e6e084")
+    (bg-blue-subtle "#baceef")
+    (bg-magenta-subtle "#e2c1e0")
+    (bg-cyan-subtle "#c0e6f9")
+
+    (bg-red-intense "#eaa284")
+    (bg-green-intense "#93dcc9")
+    (bg-yellow-intense "#e0d966")
+    (bg-blue-intense "#98b6e7")
+    (bg-magenta-intense "#d5a5d2")
+    (bg-cyan-intense "#98d6f6"))
+  "Partial palette of `doric-coral' theme.")
+
+(defconst doric-coral-palette
+  (modus-themes-generate-palette
+   doric-coral-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
   "Palette of `doric-coral' theme.")
 
-  (doric-themes-define-theme doric-coral light "Minimalist theme with light background and red+cyan hues"))
+(defcustom doric-coral-palette-user nil
+  "User-defined palette entries for `doric-coral'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-coral-palette-overrides nil
+  "Palette overrides for `doric-coral'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-coral
+ 'doric-themes
+ "Minimalist theme with light background and red+cyan hues"
+ 'light
+ 'doric-coral-palette
+ 'doric-coral-palette-user
+ 'doric-coral-palette-overrides)
 
 (provide 'doric-coral-theme)
 ;;; doric-coral-theme.el ends here

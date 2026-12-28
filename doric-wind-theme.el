@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-wind-palette
-    '((cursor "#10600b")
-      (bg-main "#e8f0e9")
-      (fg-main "#000f0f")
-      (border "#98a09a")
+(defconst doric-wind-palette-partial
+  '((cursor "#10600b")
+    (bg-main "#e8f0e9")
+    (fg-main "#000f0f")
+    (border "#98a09a")
 
-      (bg-shadow-subtle "#d5e1d9")
-      (fg-shadow-subtle "#565962")
+    (bg-dim "#d5e1d9")
+    (fg-dim "#565962")
 
-      (bg-neutral "#c2ced0")
-      (fg-neutral "#404248")
+    (bg-inactive "#c2ced0")
+    (fg-inactive "#404248")
 
-      (bg-shadow-intense "#94c2bf")
-      (fg-shadow-intense "#104038")
+    (bg-alt "#94c2bf")
+    (fg-alt "#104038")
 
-      (bg-accent-primary "#c7e2c1")
-      (fg-accent-primary "#2f6920")
+    (bg-accent-primary "#c7e2c1")
+    (fg-accent-primary "#2f6920")
 
-      (bg-accent-secondary "#b5b1a9")
-      (fg-accent-secondary "#462922")
+    (bg-accent-secondary "#b5b1a9")
+    (fg-accent-secondary "#462922")
 
-      (fg-red "#990020")
-      (fg-green "#006740")
-      (fg-yellow "#706000")
-      (fg-blue "#003370")
-      (fg-magenta "#782050")
-      (fg-cyan "#006070")
+    (red "#990020")
+    (green "#006740")
+    (yellow "#706000")
+    (blue "#003370")
+    (magenta "#782050")
+    (cyan "#006070")
 
-      (bg-red "#e4c2c7")
-      (bg-green "#a6e0d0")
-      (bg-yellow "#ded9a0")
-      (bg-blue "#bbd1e8")
-      (bg-magenta "#ddc3ef")
-      (bg-cyan "#c0e6e8"))
-    "Palette of `doric-wind' theme.")
+    (bg-red-subtle "#e4c2c7")
+    (bg-green-subtle "#a6e0d0")
+    (bg-yellow-subtle "#ded9a0")
+    (bg-blue-subtle "#bbd1e8")
+    (bg-magenta-subtle "#ddc3ef")
+    (bg-cyan-subtle "#c0e6e8")
 
-  (doric-themes-define-theme doric-wind light "Minimalist theme with light background and green+teal hues"))
+    (bg-red-intense "#d7a5ac")
+    (bg-green-intense "#89d6c1")
+    (bg-yellow-intense "#d4ce84")
+    (bg-blue-intense "#9cbcde")
+    (bg-magenta-intense "#caa1e6")
+    (bg-cyan-intense "#a1dadd"))
+  "Partial palette of `doric-wind' theme.")
+
+(defconst doric-wind-palette
+  (modus-themes-generate-palette
+   doric-wind-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
+  "Palette of `doric-wind' theme.")
+
+(defcustom doric-wind-palette-user nil
+  "User-defined palette entries for `doric-wind'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-wind-palette-overrides nil
+  "Palette overrides for `doric-wind'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-wind
+ 'doric-themes
+ "Minimalist theme with light background and green+teal hues"
+ 'light
+ 'doric-wind-palette
+ 'doric-wind-palette-user
+ 'doric-wind-palette-overrides)
 
 (provide 'doric-wind-theme)
 ;;; doric-wind-theme.el ends here

@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-jade-palette
-    '((cursor "#00a093")
-      (bg-main "#e2f0c9")
-      (fg-main "#25311f")
-      (border "#98a09a")
+(defconst doric-jade-palette-partial
+  '((cursor "#00a093")
+    (bg-main "#e2f0c9")
+    (fg-main "#25311f")
+    (border "#98a09a")
 
-      (bg-shadow-subtle "#d5e1c0")
-      (fg-shadow-subtle "#6b5a77")
+    (bg-dim "#d5e1c0")
+    (fg-dim "#6b5a77")
 
-      (bg-neutral "#c2ceb9")
-      (fg-neutral "#605258")
+    (bg-inactive "#c2ceb9")
+    (fg-inactive "#605258")
 
-      (bg-shadow-intense "#74d98f")
-      (fg-shadow-intense "#006000")
+    (bg-alt "#74d98f")
+    (fg-alt "#006000")
 
-      (bg-accent-primary "#cfe2d4")
-      (fg-accent-primary "#106870")
+    (bg-accent-primary "#cfe2d4")
+    (fg-accent-primary "#106870")
 
-      (bg-accent-secondary "#a5b190")
-      (fg-accent-secondary "#3b2a47")
+    (bg-accent-secondary "#a5b190")
+    (fg-accent-secondary "#3b2a47")
 
-      (fg-red "#990020")
-      (fg-green "#006710")
-      (fg-yellow "#706000")
-      (fg-blue "#003370")
-      (fg-magenta "#782050")
-      (fg-cyan "#006070")
+    (red "#990020")
+    (green "#006710")
+    (yellow "#706000")
+    (blue "#003370")
+    (magenta "#782050")
+    (cyan "#006070")
 
-      (bg-red "#e4c297")
-      (bg-green "#aed2af")
-      (bg-yellow "#e0d790")
-      (bg-blue "#b9cce0")
-      (bg-magenta "#ddc5da")
-      (bg-cyan "#a0d5d0"))
-    "Palette of `doric-jade' theme.")
+    (bg-red-subtle "#e4c297")
+    (bg-green-subtle "#aed2af")
+    (bg-yellow-subtle "#e0d790")
+    (bg-blue-subtle "#b9cce0")
+    (bg-magenta-subtle "#ddc5da")
+    (bg-cyan-subtle "#a0d5d0")
 
-  (doric-themes-define-theme doric-jade light "Minimalist theme with light background and green hues"))
+    (bg-red-intense "#ddb179")
+    (bg-green-intense "#95c597")
+    (bg-yellow-intense "#d8cd73")
+    (bg-blue-intense "#9db8d4")
+    (bg-magenta-intense "#ceabc9")
+    (bg-cyan-intense "#86cac3"))
+  "Partial palette of `doric-jade' theme.")
+
+(defconst doric-jade-palette
+  (modus-themes-generate-palette
+   doric-jade-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
+  "Palette of `doric-jade' theme.")
+
+(defcustom doric-jade-palette-user nil
+  "User-defined palette entries for `doric-jade'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-jade-palette-overrides nil
+  "Palette overrides for `doric-jade'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-jade
+ 'doric-themes
+ "Minimalist theme with light background and green hues"
+ 'light
+ 'doric-jade-palette
+ 'doric-jade-palette-user
+ 'doric-jade-palette-overrides)
 
 (provide 'doric-jade-theme)
 ;;; doric-jade-theme.el ends here

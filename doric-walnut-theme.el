@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-walnut-palette
-    '((cursor "#d3b18e")
-      (bg-main "#153227")
-      (fg-main "#b9d3b0")
-      (border "#596c5e")
+(defconst doric-walnut-palette-partial
+  '((cursor "#d3b18e")
+    (bg-main "#153227")
+    (fg-main "#b9d3b0")
+    (border "#596c5e")
 
-      (bg-shadow-subtle "#303931")
-      (fg-shadow-subtle "#9ba3a2")
+    (bg-dim "#303931")
+    (fg-dim "#9ba3a2")
 
-      (bg-neutral "#3d4543")
-      (fg-neutral "#afc2be")
+    (bg-inactive "#3d4543")
+    (fg-inactive "#afc2be")
 
-      (bg-shadow-intense "#0c512c")
-      (fg-shadow-intense "#63c789")
+    (bg-alt "#0c512c")
+    (fg-alt "#63c789")
 
-      (bg-accent-primary "#42342f")
-      (fg-accent-primary "#aea084")
+    (bg-accent-primary "#42342f")
+    (fg-accent-primary "#aea084")
 
-      (bg-accent-secondary "#606961")
-      (fg-accent-secondary "#cbd3d2")
+    (bg-accent-secondary "#606961")
+    (fg-accent-secondary "#cbd3d2")
 
-      (fg-red "#e8a27f")
-      (fg-green "#82cc7f")
-      (fg-yellow "#c4b980")
-      (fg-blue "#8fbae5")
-      (fg-magenta "#e9acbf")
-      (fg-cyan "#a0c0d0")
+    (red "#e8a27f")
+    (green "#82cc7f")
+    (yellow "#c4b980")
+    (blue "#8fbae5")
+    (magenta "#e9a6bf")
+    (cyan "#8fbac5")
 
-      (bg-red "#623f2c")
-      (bg-green "#395c2d")
-      (bg-yellow "#595432")
-      (bg-blue "#384070")
-      (bg-magenta "#52313f")
-      (bg-cyan "#2a496f"))
-    "Palette of `doric-walnut' theme.")
+    (bg-red-subtle "#623f2c")
+    (bg-green-subtle "#395c2d")
+    (bg-yellow-subtle "#595432")
+    (bg-blue-subtle "#384070")
+    (bg-magenta-subtle "#52313f")
+    (bg-cyan-subtle "#2a496f")
 
-  (doric-themes-define-theme doric-walnut dark "Minimalist theme with dark background and green+brown hues"))
+    (bg-red-intense "#7b4f37")
+    (bg-green-intense "#487539")
+    (bg-yellow-intense "#716a3f")
+    (bg-blue-intense "#434d87")
+    (bg-magenta-intense "#6a3f51")
+    (bg-cyan-intense "#345a89"))
+  "Partial palette of `doric-walnut' theme.")
+
+(defconst doric-walnut-palette
+  (modus-themes-generate-palette
+   doric-walnut-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
+  "Palette of `doric-walnut' theme.")
+
+(defcustom doric-walnut-palette-user nil
+  "User-defined palette entries for `doric-walnut'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-walnut-palette-overrides nil
+  "Palette overrides for `doric-walnut'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-walnut
+ 'doric-themes
+ "Minimalist theme with dark background and green+brown hues"
+ 'dark
+ 'doric-walnut-palette
+ 'doric-walnut-palette-user
+ 'doric-walnut-palette-overrides)
 
 (provide 'doric-walnut-theme)
 ;;; doric-walnut-theme.el ends here

@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-fire-palette
-    '((cursor "#ef7839")
-      (bg-main "#282420")
-      (fg-main "#f5ceb0")
-      (border "#706061")
+(defconst doric-fire-palette-partial
+  '((cursor "#ef7839")
+    (bg-main "#282420")
+    (fg-main "#f5ceb0")
+    (border "#706061")
 
-      (bg-shadow-subtle "#40332b")
-      (fg-shadow-subtle "#afa497")
+    (bg-dim "#40332b")
+    (fg-dim "#afa497")
 
-      (bg-neutral "#4f4542")
-      (fg-neutral "#d9cfbe")
+    (bg-inactive "#4f4542")
+    (fg-inactive "#d9cfbe")
 
-      (bg-shadow-intense "#7c362c")
-      (fg-shadow-intense "#f3ac6f")
+    (bg-alt "#7c362c")
+    (fg-alt "#f3ac6f")
 
-      (bg-accent-primary "#56452f")
-      (fg-accent-primary "#d6b577")
+    (bg-accent-primary "#56452f")
+    (fg-accent-primary "#d6b577")
 
-      (bg-accent-secondary "#70635b")
-      (fg-accent-secondary "#dfd4c7")
+    (bg-accent-secondary "#70635b")
+    (fg-accent-secondary "#dfd4c7")
 
-      (fg-red "#eca27f")
-      (fg-green "#b9d08a")
-      (fg-yellow "#ceba80")
-      (fg-blue "#a6b9e7")
-      (fg-magenta "#e9acbf")
-      (fg-cyan "#a0c0c0")
+    (red "#eca27f")
+    (green "#b9d08a")
+    (yellow "#ceba80")
+    (blue "#a6b9e7")
+    (magenta "#e9acbf")
+    (cyan "#a0c0c0")
 
-      (bg-red "#67331f")
-      (bg-green "#40522f")
-      (bg-yellow "#574f30")
-      (bg-blue "#363457")
-      (bg-magenta "#5a2f40")
-      (bg-cyan "#2f4954"))
+    (bg-red-subtle "#67331f")
+    (bg-green-subtle "#40522f")
+    (bg-yellow-subtle "#574f30")
+    (bg-blue-subtle "#363457")
+    (bg-magenta-subtle "#5a2f40")
+    (bg-cyan-subtle "#2f4954")
+
+    (bg-red-intense "#844127")
+    (bg-green-intense "#536a3d")
+    (bg-yellow-intense "#6f653d")
+    (bg-blue-intense "#44426e")
+    (bg-magenta-intense "#723c51")
+    (bg-cyan-intense "#3c5e6c"))
+  "Partial palette of `doric-fire' theme.")
+
+(defconst doric-fire-palette
+  (modus-themes-generate-palette
+   doric-fire-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
   "Palette of `doric-fire' theme.")
 
-  (doric-themes-define-theme doric-fire dark "Minimalist theme with dark background and orange hues"))
+(defcustom doric-fire-palette-user nil
+  "User-defined palette entries for `doric-fire'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-fire-palette-overrides nil
+  "Palette overrides for `doric-fire'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-fire
+ 'doric-themes
+ "Minimalist theme with dark background and orange hues"
+ 'dark
+ 'doric-fire-palette
+ 'doric-fire-palette-user
+ 'doric-fire-palette-overrides)
 
 (provide 'doric-fire-theme)
 ;;; doric-fire-theme.el ends here

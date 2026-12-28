@@ -33,51 +33,77 @@
 
 ;;; Code:
 
-(eval-and-compile
-  (unless (and (fboundp 'require-theme)
-               load-file-name
-               (equal (file-name-directory load-file-name)
-                      (expand-file-name "themes/" data-directory))
-               (require-theme 'doric-themes t))
-    (require 'doric-themes))
+(require 'doric-themes)
 
-  (defvar doric-tiger-palette
-    '((cursor "#000000")
-      (bg-main "#f0deab")
-      (fg-main "#402f3e")
-      (border "#a29986")
+(defconst doric-tiger-palette-partial
+  '((cursor "#000000")
+    (bg-main "#f0deab")
+    (fg-main "#402f3e")
+    (border "#a29986")
 
-      (bg-shadow-subtle "#dfce9f")
-      (fg-shadow-subtle "#485027")
+    (bg-dim "#dfce9f")
+    (fg-dim "#485027")
 
-      (bg-neutral "#d2b78f")
-      (fg-neutral "#5a483a")
+    (bg-inactive "#d2b78f")
+    (fg-inactive "#5a483a")
 
-      (bg-shadow-intense "#d69f60")
-      (fg-shadow-intense "#90300f")
+    (bg-alt "#d69f60")
+    (fg-alt "#90300f")
 
-      (bg-accent-primary "#dec780")
-      (fg-accent-primary "#7e4e0a")
+    (bg-accent-primary "#dec780")
+    (fg-accent-primary "#7e4e0a")
 
-      (bg-accent-secondary "#f6ffcf")
-      (fg-accent-secondary "#182007")
+    (bg-accent-secondary "#f6ffcf")
+    (fg-accent-secondary "#182007")
 
-      (fg-red "#a02600")
-      (fg-green "#406900")
-      (fg-yellow "#783400")
-      (fg-blue "#183172")
-      (fg-magenta "#820145")
-      (fg-cyan "#025763")
+    (red "#a02600")
+    (green "#406900")
+    (yellow "#783400")
+    (blue "#183182")
+    (magenta "#820145")
+    (cyan "#025763")
 
-      (bg-red "#f2b783")
-      (bg-green "#b4d178")
-      (bg-yellow "#d6c964")
-      (bg-blue "#aac0df")
-      (bg-magenta "#d2c3d0")
-      (bg-cyan "#b5e0c3"))
-    "Palette of `doric-tiger' theme.")
+    (bg-red-subtle "#f2b783")
+    (bg-green-subtle "#b4d178")
+    (bg-yellow-subtle "#d6c964")
+    (bg-blue-subtle "#aac0df")
+    (bg-magenta-subtle "#d2c3d0")
+    (bg-cyan-subtle "#b5e0c3")
 
-  (doric-themes-define-theme doric-tiger light "Minimalist theme with light background and warm colours"))
+    (bg-red-intense "#efa461")
+    (bg-green-intense "#a7c95f")
+    (bg-yellow-intense "#d0c14b")
+    (bg-blue-intense "#8eabd5")
+    (bg-magenta-intense "#c1acbe")
+    (bg-cyan-intense "#99d4ac"))
+  "Partial palette of `doric-tiger' theme.")
+
+(defconst doric-tiger-palette
+  (modus-themes-generate-palette
+   doric-tiger-palette-partial
+   nil
+   nil
+   doric-themes-palette-common)
+  "Palette of `doric-tiger' theme.")
+
+(defcustom doric-tiger-palette-user nil
+  "User-defined palette entries for `doric-tiger'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(defcustom doric-tiger-palette-overrides nil
+  "Palette overrides for `doric-tiger'."
+  :group 'doric-themes
+  :type '(repeat (list symbol (choice symbol string))))
+
+(modus-themes-theme
+ 'doric-tiger
+ 'doric-themes
+ "Minimalist theme with light background and warm colours"
+ 'light
+ 'doric-tiger-palette
+ 'doric-tiger-palette-user
+ 'doric-tiger-palette-overrides)
 
 (provide 'doric-tiger-theme)
 ;;; doric-tiger-theme.el ends here
