@@ -193,7 +193,7 @@
 
     (bg-hl-line bg-accent-primary)
     (bg-hover bg-accent-primary)
-    (bg-hover-secondary bg-dim)
+    (bg-hover-secondary bg-accent-secondary)
 
     (date-common fg-accent-primary)
     (date-deadline red)
