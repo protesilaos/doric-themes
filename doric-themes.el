@@ -246,12 +246,12 @@
     (fg-heading-7 fg-main)
     (fg-heading-8 fg-main)
 
-    (bg-search-current bg-yellow-intense)
-    (fg-search-current yellow-faint)
-    (bg-search-lazy bg-cyan-subtle)
-    (fg-search-lazy cyan-faint)
-    (bg-search-static bg-magenta-subtle)
-    (fg-search-static magenta-faint)
+    (bg-search-current bg-accent-primary)
+    (fg-search-current fg-accent-primary)
+    (bg-search-lazy bg-inactive)
+    (fg-search-lazy fg-inactive)
+    (bg-search-static bg-dim)
+    (fg-search-static fg-dim)
 
     (bg-search-rx-group-0 bg-accent-primary)
     (fg-search-rx-group-0 fg-accent-primary)
