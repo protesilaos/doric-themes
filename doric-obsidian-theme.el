@@ -1,6 +1,6 @@
 ;;; doric-obsidian-theme.el --- Minimalist theme with dark grey background and rocky hues -*- lexical-binding:t -*-
 
-;; Copyright (C) 2025-2026  Free Software Foundation, Inc.
+;; Copyright (C) 2025-2027  Free Software Foundation, Inc.
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>

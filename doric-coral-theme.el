@@ -1,6 +1,6 @@
 ;;; doric-coral-theme.el --- Minimalist theme with light background and red+cyan hues -*- lexical-binding:t -*
 
-;; Copyright (C) 2025-2026  Free Software Foundation, Inc.
+;; Copyright (C) 2025-2027  Free Software Foundation, Inc.
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>

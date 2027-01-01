@@ -1,6 +1,6 @@
 ;;; doric-tiger-theme.el --- Minimalist theme with light background and warm colours -*- lexical-binding:t -*-
 
-;; Copyright (C) 2026  Free Software Foundation, Inc.
+;; Copyright (C) 2027  Free Software Foundation, Inc.
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
