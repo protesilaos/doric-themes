@@ -246,8 +246,8 @@
     (fg-heading-7 fg-main)
     (fg-heading-8 fg-main)
 
-    (bg-search-current bg-accent-primary)
-    (fg-search-current fg-accent-primary)
+    (bg-search-current bg-alt)
+    (fg-search-current fg-alt)
     (bg-search-lazy bg-inactive)
     (fg-search-lazy fg-inactive)
     (bg-search-static bg-dim)
